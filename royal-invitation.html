@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دعوة خطوبة ملوكية</title>
+    <link rel="stylesheet" href="royal-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- شاشة التحميل الملوكية -->
+    <div class="royal-loading" id="royalLoading">
+        <div class="loading-crown">
+            <i class="fas fa-crown"></i>
+        </div>
+        <div class="loading-text">
+            <h2>جاري تحضير الدعوة الملوكية</h2>
+            <div class="loading-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- الخلفية الملوكية -->
+    <div class="royal-background">
+        <div class="golden-particles"></div>
+        <div class="royal-pattern"></div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <div class="royal-container" id="royalContainer">
+        
+        <!-- الصفحة الأولى - الترحيب الملوكي -->
+        <section class="royal-page active" id="page1">
+            <div class="royal-header">
+                <div class="crown-ornament">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h1 class="royal-title">دعوة ملوكية</h1>
+                <div class="royal-divider">
+                    <span class="divider-gem">💎</span>
+                    <span class="divider-line"></span>
+                    <span class="divider-gem">💎</span>
+                </div>
+            </div>
+
+            <div class="royal-content">
+                <div class="verse-section">
+                    <div class="verse-ornament">✨ 🌟 ✨</div>
+                    <p class="holy-verse">
+                        "ومن آياته أن خلق لكم من أنفسكم أزواجاً لتسكنوا إليها وجعل بينكم مودة ورحمة"
+                    </p>
+                    <span class="verse-reference">صدق الله العظيم - سورة الروم</span>
+                    <div class="verse-ornament">✨ 🌟 ✨</div>
+                </div>
+
+                <div class="royal-couple">
+                    <div class="bride-card">
+                        <div class="royal-frame">
+                            <div class="crown-icon">👸</div>
+                            <div class="name-section">
+                                <span class="title-label">صاحبة السمو الأميرة</span>
+                                <h2 class="royal-name" contenteditable="true" data-field="bride-name">فاطمة أحمد محمد</h2>
+                                <span class="royal-subtitle">الجوهرة المضيئة</span>
+                            </div>
+                            <div class="royal-decoration">🌹 💎 🌹</div>
+                        </div>
+                    </div>
+
+                    <div class="heart-connector">
+                        <div class="royal-heart">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="golden-chain"></div>
+                    </div>
+
+                    <div class="groom-card">
+                        <div class="royal-frame">
+                            <div class="crown-icon">🤴</div>
+                            <div class="name-section">
+                                <span class="title-label">صاحب السمو الأمير</span>
+                                <h2 class="royal-name" contenteditable="true" data-field="groom-name">محمد علي حسن</h2>
+                                <span class="royal-subtitle">الفارس النبيل</span>
+                            </div>
+                            <div class="royal-decoration">⚔️ 👑 ⚔️</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <button class="royal-nav-btn next-btn" onclick="nextPage()">
+                    <span class="btn-icon">⏰</span>
+                    <span class="btn-text">العد التنازلي الملوكي</span>
+                    <span class="btn-arrow">←</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- الصفحة الثانية - العد التنازلي الملوكي -->
+        <section class="royal-page" id="page2">
+            <div class="royal-header">
+                <div class="crown-ornament">
+                    <i class="fas fa-hourglass-half"></i>
+                </div>
+                <h1 class="royal-title">العد التنازلي الملوكي</h1>
+                <div class="royal-divider">
+                    <span class="divider-gem">⏰</span>
+                    <span class="divider-line"></span>
+                    <span class="divider-gem">⏰</span>
+                </div>
+            </div>
+
+            <div class="royal-content">
+                <!-- العد التنازلي المتحرك -->
+                <div class="royal-countdown" id="royalCountdown">
+                    <div class="countdown-container">
+                        <div class="time-card">
+                            <div class="time-circle">
+                                <div class="time-value" id="days">00</div>
+                                <div class="time-progress" id="days-progress"></div>
+                            </div>
+                            <div class="time-label">يوم</div>
+                        </div>
+                        
+                        <div class="time-separator">👑</div>
+                        
+                        <div class="time-card">
+                            <div class="time-circle">
+                                <div class="time-value" id="hours">00</div>
+                                <div class="time-progress" id="hours-progress"></div>
+                            </div>
+                            <div class="time-label">ساعة</div>
+                        </div>
+                        
+                        <div class="time-separator">💎</div>
+                        
+                        <div class="time-card">
+                            <div class="time-circle">
+                                <div class="time-value" id="minutes">00</div>
+                                <div class="time-progress" id="minutes-progress"></div>
+                            </div>
+                            <div class="time-label">دقيقة</div>
+                        </div>
+                        
+                        <div class="time-separator">⭐</div>
+                        
+                        <div class="time-card">
+                            <div class="time-circle">
+                                <div class="time-value" id="seconds">00</div>
+                                <div class="time-progress" id="seconds-progress"></div>
+                            </div>
+                            <div class="time-label">ثانية</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- تفاصيل الحفل -->
+                <div class="event-details-royal">
+                    <div class="detail-royal-card">
+                        <div class="detail-icon">📅</div>
+                        <div class="detail-content">
+                            <span class="detail-label">تاريخ الحفل الملوكي</span>
+                            <span class="detail-value" contenteditable="true" data-field="event-date">الأربعاء 25 ديسمبر 2024</span>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-royal-card">
+                        <div class="detail-icon">🕰️</div>
+                        <div class="detail-content">
+                            <span class="detail-label">وقت بدء الاحتفال</span>
+                            <span class="detail-value" contenteditable="true" data-field="event-time">7:00 مساءً</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="navigation-section">
+                <button class="royal-nav-btn prev-btn" onclick="prevPage()">
+                    <span class="btn-arrow">→</span>
+                    <span class="btn-text">الترحيب الملوكي</span>
+                    <span class="btn-icon">👑</span>
+                </button>
+                <button class="royal-nav-btn next-btn" onclick="nextPage()">
+                    <span class="btn-icon">🏰</span>
+                    <span class="btn-text">القصر الملوكي</span>
+                    <span class="btn-arrow">←</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- الصفحة الثالثة - تفاصيل القصر -->
+        <section class="royal-page" id="page3">
+            <div class="royal-header">
+                <div class="crown-ornament">
+                    <i class="fas fa-castle"></i>
+                </div>
+                <h1 class="royal-title">القصر الملوكي</h1>
+                <div class="royal-divider">
+                    <span class="divider-gem">🏰</span>
+                    <span class="divider-line"></span>
+                    <span class="divider-gem">🏰</span>
+                </div>
+            </div>
+
+            <div class="royal-content">
+                <div class="palace-info">
+                    <div class="palace-card">
+                        <div class="palace-header">
+                            <div class="palace-icon">🏛️</div>
+                            <div class="palace-title">
+                                <h3 contenteditable="true" data-field="venue-name">قصر الأحلام الذهبية</h3>
+                                <span class="palace-subtitle">قاعة الاحتفالات الملوكية</span>
+                            </div>
+                        </div>
+                        
+                        <div class="palace-details">
+                            <div class="palace-detail">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span contenteditable="true" data-field="venue-address">شارع النيل الملوكي، المعادي، القاهرة</span>
+                            </div>
+                            <div class="palace-detail">
+                                <i class="fas fa-phone"></i>
+                                <span contenteditable="true" data-field="venue-phone">01234567890</span>
+                            </div>
+                            <div class="palace-detail">
+                                <i class="fas fa-users"></i>
+                                <span>سعة 300 ضيف كريم</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الخريطة الملوكية -->
+                <div class="royal-map-section">
+                    <h3 class="map-title">
+                        <i class="fas fa-map"></i>
+                        خريطة القصر الملوكي
+                    </h3>
+                    <div class="royal-map-container">
+                        <div class="map-frame">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3456.789!2d31.2357!3d29.9602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDU3JzM2LjciTiAzMcKwMTQnMDguNSJF!5e0!3m2!1sen!2seg!4v1234567890"
+                                width="100%" 
+                                height="300" 
+                                style="border:0; border-radius: 15px;" 
+                                allowfullscreen="" 
+                                loading="lazy">
+                            </iframe>
+                        </div>
+                        <div class="map-actions">
+                            <button class="royal-map-btn" onclick="openInGoogleMaps()">
+                                <i class="fab fa-google"></i>
+                                فتح في خرائط جوجل
+                            </button>
+                            <button class="royal-map-btn" onclick="shareLocation()">
+                                <i class="fas fa-share-alt"></i>
+                                مشاركة الموقع
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إرشادات الوصول -->
+                <div class="directions-royal">
+                    <h3 class="directions-title">
+                        <i class="fas fa-route"></i>
+                        طرق الوصول للقصر
+                    </h3>
+                    <div class="directions-list">
+                        <div class="direction-royal-item">
+                            <div class="direction-icon">🚗</div>
+                            <div class="direction-content">
+                                <strong>بالعربة الملوكية (السيارة):</strong>
+                                <span contenteditable="true" data-field="car-directions">من وسط البلد: اتجه جنوباً على كورنيش النيل لمدة 20 دقيقة</span>
+                            </div>
+                        </div>
+                        <div class="direction-royal-item">
+                            <div class="direction-icon">🚇</div>
+                            <div class="direction-content">
+                                <strong>بالقطار الملوكي (المترو):</strong>
+                                <span contenteditable="true" data-field="metro-directions">الخط الأول - محطة المعادي ثم عربة ملوكية لمدة 5 دقائق</span>
+                            </div>
+                        </div>
+                        <div class="direction-royal-item">
+                            <div class="direction-icon">🅿️</div>
+                            <div class="direction-content">
+                                <strong>إسطبلات العربات (المواقف):</strong>
+                                <span>متوفر مواقف مجانية للضيوف الكرام</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <button class="royal-nav-btn prev-btn" onclick="prevPage()">
+                    <span class="btn-arrow">→</span>
+                    <span class="btn-text">العد التنازلي</span>
+                    <span class="btn-icon">⏰</span>
+                </button>
+                <button class="royal-nav-btn next-btn" onclick="nextPage()">
+                    <span class="btn-icon">💌</span>
+                    <span class="btn-text">الدعوة الملوكية</span>
+                    <span class="btn-arrow">←</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- الصفحة الرابعة - الدعوة النهائية -->
+        <section class="royal-page" id="page4">
+            <div class="royal-header">
+                <div class="crown-ornament">
+                    <i class="fas fa-scroll"></i>
+                </div>
+                <h1 class="royal-title">الدعوة الملوكية</h1>
+                <div class="royal-divider">
+                    <span class="divider-gem">💌</span>
+                    <span class="divider-line"></span>
+                    <span class="divider-gem">💌</span>
+                </div>
+            </div>
+
+            <div class="royal-content">
+                <div class="royal-invitation-card">
+                    <div class="invitation-ornament">
+                        <div class="ornament-top">👑 ✨ 💎 ✨ 👑</div>
+                    </div>
+                    
+                    <div class="invitation-message">
+                        <p class="invitation-opening">بسم الله الرحمن الرحيم</p>
+                        <p class="invitation-main">يتشرف صاحبا السمو</p>
+                        <p class="couple-names-invitation">
+                            <span class="bride-name-inv">الأميرة فاطمة</span>
+                            <span class="heart-separator">💕</span>
+                            <span class="groom-name-inv">الأمير محمد</span>
+                        </p>
+                        <p class="invitation-main">بدعوتكم لحضور حفل خطوبتهما الملوكي</p>
+                        <p class="invitation-honor">وتشريفنا بحضوركم الكريم</p>
+                        
+                        <div class="blessing-section">
+                            <div class="blessing-ornament">🌟 ✨ 🌟</div>
+                            <p class="blessing-text">بإذن الله تعالى</p>
+                            <div class="blessing-ornament">🌟 ✨ 🌟</div>
+                        </div>
+                    </div>
+
+                    <div class="invitation-actions">
+                        <button class="royal-action-btn primary" onclick="confirmAttendance()">
+                            <i class="fas fa-crown"></i>
+                            تأكيد الحضور الملوكي
+                        </button>
+                        <button class="royal-action-btn secondary" onclick="shareInvitation()">
+                            <i class="fas fa-share"></i>
+                            مشاركة الدعوة
+                        </button>
+                    </div>
+
+                    <div class="invitation-ornament">
+                        <div class="ornament-bottom">💎 ✨ 👑 ✨ 💎</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="navigation-section">
+                <button class="royal-nav-btn prev-btn" onclick="prevPage()">
+                    <span class="btn-arrow">→</span>
+                    <span class="btn-text">القصر الملوكي</span>
+                    <span class="btn-icon">🏰</span>
+                </button>
+                <button class="royal-nav-btn close-btn" onclick="closeInvitation()">
+                    <span class="btn-icon">📜</span>
+                    <span class="btn-text">إغلاق الدعوة</span>
+                    <span class="btn-icon">✨</span>
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- مؤشر الصفحات -->
+    <div class="page-indicator">
+        <div class="indicator-dot active" data-page="1"></div>
+        <div class="indicator-dot" data-page="2"></div>
+        <div class="indicator-dot" data-page="3"></div>
+        <div class="indicator-dot" data-page="4"></div>
+    </div>
+
+    <!-- شريط التمرير الجانبي المخصص -->
+    <div class="royal-scroll-indicator" id="royalScrollIndicator">
+        <div class="scroll-track">
+            <div class="scroll-thumb" id="scrollThumb"></div>
+        </div>
+        <div class="scroll-arrows">
+            <button class="scroll-arrow up" onclick="scrollToTop()">
+                <i class="fas fa-chevron-up"></i>
+            </button>
+            <button class="scroll-arrow down" onclick="scrollToBottom()">
+                <i class="fas fa-chevron-down"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- الجسيمات الذهبية -->
+    <div class="golden-particles-container" id="goldenParticles"></div>
+
+    <script src="royal-script.js"></script>
+</body>
+</html>
